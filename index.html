@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Bester Driver - instruktor jazdy w Warszawie</title>
+<meta name="description" content="Jazdy doszkalające w Warszawie i okolicach. Instruktor przyjeżdża pod Twój adres, na Twoim lub naszym aucie, codziennie 7:00-22:00.">
+<meta name="theme-color" content="#0d3b66">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#0d3b66;
+  --blue-2:#0a2e50;
+  --sky:#e7eef5;
+  --road:#2b3138;
+  --line:#f4c430;
+  --paper:#f6f7f8;
+  --ink:#1b2430;
+  --mute:#5b6876;
+  --rule:#d9dfe5;
+  --wa:#1f9d55;
+  --r:14px;
+  --head:"Unbounded",system-ui,sans-serif;
+  --body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;font-family:var(--body);font-size:17px;line-height:1.6;color:var(--ink);background:var(--paper);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--line);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.15;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(26px,4.2vw,40px);max-width:20ch}
+.lead{color:var(--mute);max-width:56ch;margin:14px 0 0}
+section{padding:clamp(64px,9vw,112px) 0}
+
+.top{position:sticky;top:0;z-index:40;background:rgba(246,247,248,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.on{border-color:var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-weight:600;font-size:16px;white-space:nowrap}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--blue);display:grid;place-items:center;flex:none}
+.logo i::before{content:"";width:14px;height:14px;border:3px solid #fff;border-radius:50%}
+.nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.nav a{text-decoration:none;color:var(--mute)}
+.nav a:hover{color:var(--ink)}
+.langs{display:flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden;flex:none}
+.langs button{border:0;background:none;padding:6px 9px;font-size:13px;font-weight:600;cursor:pointer;color:var(--mute)}
+.langs button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.tcall{flex:none;text-decoration:none;font-weight:600;font-size:15px;background:var(--blue);color:#fff;padding:9px 16px;border-radius:10px;white-space:nowrap}
+.tcall:hover{background:var(--blue-2)}
+@media (max-width:900px){.nav{display:none}.langs{margin-left:auto}}
+@media (max-width:560px){.tcall{display:none}.logo span{font-size:15px}}
+
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(48px,7vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(34px,6vw,64px);max-width:13ch}
+.hero p.sub{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:44ch;margin:20px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:0;cursor:pointer;transition:background .15s,transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:20px;height:20px;flex:none}
+.b-main{background:var(--blue);color:#fff}
+.b-main:hover{background:var(--blue-2)}
+.b-wa{background:var(--wa);color:#fff}
+.b-wa:hover{background:#178547}
+.b-ghost{background:#fff;border:1px solid var(--rule)}
+.b-ghost:hover{border-color:var(--mute)}
+.photo{position:relative;border-radius:22px;overflow:hidden;background:var(--sky);aspect-ratio:4/3.4}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo .badge{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.3;box-shadow:0 6px 24px rgba(13,59,102,.18)}
+.badge b{font-family:var(--head);font-size:22px;font-weight:600}
+.stars{color:#e3a400;letter-spacing:1px;white-space:nowrap}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .photo{order:-1;aspect-ratio:16/11}
+  .hero h1{max-width:none}
+}
+@media (max-width:560px){.cta .btn{flex:1 1 100%}}
+
+.facts{background:var(--blue);color:#fff;padding:0}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:26px 20px;border-left:1px solid rgba(255,255,255,.14)}
+.fact:first-child{border-left:0;padding-left:0}
+.fact b{display:block;font-family:var(--head);font-weight:600;font-size:clamp(22px,2.6vw,30px);line-height:1.1;white-space:nowrap}
+.fact span{font-size:14px;color:#c4d3e2;display:block;overflow-wrap:anywhere}
+@media (max-width:380px){.fact b{font-size:19px}.fact{padding:18px 10px}}
+@media (max-width:760px){
+  .facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fact{padding:20px 14px}
+  .fact:nth-child(odd){border-left:0;padding-left:0}
+  .fact:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14)}
+}
+
+.who-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.who{background:#fff;border:1px solid var(--rule);border-radius:var(--r);padding:22px}
+.who h3{font-size:17px;margin:14px 0 8px;line-height:1.3}
+.who p{margin:0;color:var(--mute);font-size:15.5px}
+.who svg{width:34px;height:34px;color:var(--blue)}
+@media (max-width:980px){.who-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.who-grid{grid-template-columns:1fr}}
+
+.prices{background:#fff;border-block:1px solid var(--rule)}
+.pgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,48px);margin-top:40px;align-items:start}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{border:1px solid var(--rule);background:var(--paper);border-radius:12px;padding:14px 12px;text-align:left;cursor:pointer;line-height:1.3;transition:border-color .15s,background .15s}
+.seg button b{display:block;font-size:15px}
+.seg button span{font-size:13px;color:var(--mute)}
+.seg button[aria-pressed="true"]{border-color:var(--blue);background:var(--sky);box-shadow:inset 0 0 0 1px var(--blue)}
+.pk{margin-top:18px;border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
+.pk button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;width:100%;border:0;border-top:1px solid var(--rule);background:#fff;padding:16px 18px;cursor:pointer;text-align:left}
+.pk button:first-child{border-top:0}
+.pk button:hover{background:var(--paper)}
+.pk .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--rule);display:grid;place-items:center}
+.pk button[aria-pressed="true"] .dot{border-color:var(--blue)}
+.pk button[aria-pressed="true"] .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.pk .h{font-weight:600}
+.pk .h small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.pk .p{font-family:var(--head);font-weight:600;font-size:20px;white-space:nowrap}
+.save{display:inline-block;margin-left:6px;font-size:12px;font-weight:600;color:#7a5a00;background:#fdf1c7;border-radius:6px;padding:1px 6px;font-family:var(--body);vertical-align:2px}
+.note{font-size:14px;color:var(--mute);margin:14px 0 0}
+.sum{position:sticky;top:84px;background:var(--road);color:#fff;border-radius:18px;padding:26px;overflow:hidden}
+.sum::after{content:"";position:absolute;left:26px;right:26px;bottom:0;height:5px;background:repeating-linear-gradient(90deg,var(--line) 0 28px,transparent 28px 48px)}
+.sum h3{font-size:15px;font-family:var(--body);font-weight:500;color:#b9c3cd}
+.sum .big{font-family:var(--head);font-weight:600;font-size:clamp(36px,4vw,46px);line-height:1.1;margin:6px 0 2px}
+.sum .ph{color:#b9c3cd;font-size:15px}
+.goals{margin:22px 0 8px;font-size:14px;color:#b9c3cd}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips button{border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:#fff;color:var(--road);border-color:#fff}
+.sum .btn{width:100%}
+.sum .alt{display:block;text-align:center;margin-top:12px;font-size:14px;color:#b9c3cd}
+@media (max-width:900px){.pgrid{grid-template-columns:1fr}.sum{position:static}}
+@media (max-width:560px){
+  .seg{grid-template-columns:1fr}
+  .seg button{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .pk button{gap:12px;padding:14px}
+  .pk .p{font-size:18px}
+}
+
+.road{position:relative;margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.road::before{content:"";position:absolute;left:0;right:0;top:21px;height:4px;background:repeating-linear-gradient(90deg,var(--road) 0 22px,transparent 22px 38px);opacity:.25}
+.stp{position:relative}
+.stp .n{width:46px;height:46px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:var(--head);font-weight:600;position:relative}
+.stp h3{font-size:17px;margin:18px 0 8px;line-height:1.3}
+.stp p{margin:0;color:var(--mute);font-size:15.5px}
+@media (max-width:860px){
+  .road{grid-template-columns:1fr;gap:0}
+  .road::before{left:21px;right:auto;top:0;bottom:0;width:4px;height:auto;background:repeating-linear-gradient(180deg,var(--road) 0 22px,transparent 22px 38px)}
+  .stp{display:grid;grid-template-columns:46px 1fr;column-gap:18px;padding-bottom:28px}
+  .stp:last-child{padding-bottom:0}
+  .stp h3{margin:10px 0 6px}
+  .stp p{grid-column:2}
+}
+
+.revs{background:var(--sky)}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;align-items:start}
+.rv{background:#fff;border-radius:var(--r);padding:24px;margin:0}
+.rv blockquote{margin:12px 0 18px;font-size:16.5px}
+.rv figcaption{font-size:14px;color:var(--mute)}
+.rv figcaption b{color:var(--ink);font-weight:600}
+.gl{margin-top:22px;font-size:15px}
+.gl a{font-weight:600}
+@media (max-width:900px){.rgrid{grid-template-columns:1fr}}
+
+.faq-list{margin-top:32px;max-width:820px;border-top:1px solid var(--rule)}
+.faq-list details{border-bottom:1px solid var(--rule)}
+.faq-list summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:600;font-size:17.5px;position:relative}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"";position:absolute;right:6px;top:50%;width:11px;height:11px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq-list details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+.faq-list details p{margin:0 0 20px;color:var(--mute);max-width:68ch}
+
+.contact{background:var(--blue);color:#fff}
+.contact h2{max-width:18ch}
+.contact .lead{color:#c4d3e2}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
+.clist{display:grid;gap:10px}
+.cl{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;text-decoration:none;transition:background .15s}
+.cl:hover{background:rgba(255,255,255,.13)}
+.cl svg{width:22px;height:22px;flex:none}
+.cl b{display:block;font-weight:600}
+.cl span{font-size:14px;color:#c4d3e2}
+.info{display:grid;gap:18px}
+.info div{border-top:1px solid rgba(255,255,255,.16);padding-top:16px}
+.info small{display:block;color:#c4d3e2;font-size:14px}
+.info p{margin:4px 0 0;font-weight:500}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-top:6px;color:#c4d3e2}
+.live i{width:8px;height:8px;border-radius:50%;background:#9aa8b6}
+.live.open i{background:#4ade80}
+@media (max-width:760px){.cgrid{grid-template-columns:1fr}}
+
+footer{background:var(--blue-2);color:#9fb3c7;font-size:14px;padding:26px 0 110px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media (min-width:761px){footer{padding-bottom:26px}}
+
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:none;grid-template-columns:1fr 1fr;gap:8px;padding:8px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(13,30,50,.25);transform:translateY(140%);transition:transform .25s}
+.dock.on{transform:none}
+.dock .btn{min-height:48px;padding:0 12px;font-size:15.5px}
+@media (max-width:760px){.dock{display:grid}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#"><i></i><span>Bester Driver</span></a>
+    <nav class="nav">
+      <a href="#dla-kogo" data-i="n1">Dla kogo</a>
+      <a href="#ceny" data-i="n2">Ceny</a>
+      <a href="#opinie" data-i="n3">Opinie</a>
+      <a href="#kontakt" data-i="n4">Kontakt</a>
+    </nav>
+    <div class="langs" role="group" aria-label="Język">
+      <button type="button" data-lang="pl" aria-pressed="true">PL</button>
+      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+      <button type="button" data-lang="ua" aria-pressed="false">UA</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="tcall" href="tel:+48731800842">731 800 842</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1 data-i="h1">Spokojnie i pewnie za kierownicą w Warszawie</h1>
+      <p class="sub" data-i="hsub">Jazdy doszkalające z instruktorem z ponad 15-letnim doświadczeniem. Przyjeżdżam pod Twój adres, jeździmy na Twoim albo na moim aucie. Codziennie od 7:00 do 22:00.</p>
+      <div class="cta">
+        <a class="btn b-wa" href="https://wa.me/48731800842" data-wa="hero" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg><span data-i="bwa">Napisz na WhatsApp</span></a>
+        <a class="btn b-ghost" href="tel:+48731800842"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-i="bcall">Zadzwoń</span></a>
+      </div>
+    </div>
+    <div class="photo">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q48fWKK42lKSMC8H5EOpVottcerjSwEYWePEDGraIgJcStM6fst25PLeNZCF2VDBdjdzy8JFi6AykJZA4NXSVQUrOO_FVX-0t47BUAKi22-cOfw3SUBYAT1cKLvqtneQFN3MkB=w1100-k-no" alt="Lekcja jazdy z instruktorem" width="1100" height="825" fetchpriority="high">
+      <div class="badge"><b>5.0</b><div><span class="stars">★★★★★</span><br><span data-i="gbadge">opinie w Google</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="facts" aria-label="Fakty">
+  <div class="wrap">
+    <div class="fact"><b>15+</b><span data-i="f1">lat za kierownicą i w nauce</span></div>
+    <div class="fact"><b>7-22</b><span data-i="f2">codziennie, także w weekend</span></div>
+    <div class="fact"><b data-i="f3b">Twój adres</b><span data-i="f3">Warszawa i okolice</span></div>
+    <div class="fact"><b>PL · RU · UA</b><span data-i="f4">mówimy w Twoim języku</span></div>
+  </div>
+</section>
+
+<section id="dla-kogo">
+  <div class="wrap">
+    <h2 data-i="wh">Dla kogo są te jazdy</h2>
+    <p class="lead" data-i="wl">Masz już prawo jazdy, ale w mieście czujesz się niepewnie. Ćwiczymy dokładnie to, czego potrzebujesz, bez stresu i pośpiechu.</p>
+    <div class="who-grid">
+      <div class="who">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h3 data-i="w1h">Długo nie jeździłeś</h3>
+        <p data-i="w1p">Prawo jazdy leży w szufladzie, a teraz trzeba wrócić za kierownicę. Wracamy spokojnie, krok po kroku.</p>
+      </div>
+      <div class="who">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/><circle cx="12" cy="12" r="9"/></svg>
+        <h3 data-i="w2h">Przeprowadziłeś się do Polski</h3>
+        <p data-i="w2p">Inne znaki, ronda, tramwaje i buspasy. Pokażemy, jak jeździ się w Warszawie i na co uważać.</p>
+      </div>
+      <div class="who">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M12 7v6M9 10h6"/></svg>
+        <h3 data-i="w3h">Zmieniasz skrzynię biegów</h3>
+        <p data-i="w3p">Przesiadka z automatu na manual albo odwrotnie. Mamy oba auta, więc ćwiczysz na tym, czego potrzebujesz.</p>
+      </div>
+      <div class="who">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h16M7 20V9l5-5 5 5v11"/><path d="M10 20v-5h4v5"/></svg>
+        <h3 data-i="w4h">Parkowanie i trudne miejsca</h3>
+        <p data-i="w4p">Parkowanie równoległe, wąskie uliczki, ronda, wyjazd na trasę i jazda zimą. Ćwiczymy aż do pewności.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prices" id="ceny">
+  <div class="wrap">
+    <h2 data-i="ph">Ceny i pakiety</h2>
+    <p class="lead" data-i="pl">Wybierz auto i liczbę godzin, a od razu zobaczysz cenę. Im większy pakiet, tym taniej wychodzi godzina.</p>
+    <div class="pgrid">
+      <div>
+        <div class="seg" role="group" id="car">
+          <button type="button" data-car="own" aria-pressed="true"><b data-i="c1">Twoje auto</b><span data-i="c1s">manual lub automat</span></button>
+          <button type="button" data-car="man" aria-pressed="false"><b data-i="c2">Nasze auto</b><span data-i="c2s">manualna skrzynia</span></button>
+          <button type="button" data-car="aut" aria-pressed="false"><b data-i="c3">Nasze auto</b><span data-i="c3s">automatyczna skrzynia</span></button>
+        </div>
+        <div class="pk" id="pk" role="group"></div>
+        <p class="note" data-i="pnote">Jedna lekcja trwa co najmniej 2 godziny. Godziny z pakietu wykorzystujesz w dogodnym dla siebie czasie.</p>
+      </div>
+      <aside class="sum" aria-live="polite">
+        <h3 id="sumT"></h3>
+        <div class="big" id="sumP"></div>
+        <div class="ph" id="sumH"></div>
+        <div class="goals" data-i="gq">Co chcesz poćwiczyć? (opcjonalnie)</div>
+        <div class="chips" id="chips"></div>
+        <a class="btn b-wa" id="sumWa" href="https://wa.me/48731800842" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg><span data-i="swa">Zapytaj o termin</span></a>
+        <a class="alt" href="tel:+48731800842" data-i="salt">albo zadzwoń: 731 800 842</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="jak">
+  <div class="wrap">
+    <h2 data-i="sh">Jak to wygląda</h2>
+    <div class="road">
+      <div class="stp"><div class="n">1</div><h3 data-i="s1h">Piszesz lub dzwonisz</h3><p data-i="s1p">Mówisz, ile masz doświadczenia i co sprawia Ci trudność.</p></div>
+      <div class="stp"><div class="n">2</div><h3 data-i="s2h">Ustalamy czas i miejsce</h3><p data-i="s2p">Rano, wieczorem albo w weekend. Spotykamy się tam, gdzie Ci wygodnie.</p></div>
+      <div class="stp"><div class="n">3</div><h3 data-i="s3h">Przyjeżdżam pod adres</h3><p data-i="s3p">Pod dom, pracę albo uczelnię. W Warszawie i okolicach.</p></div>
+      <div class="stp"><div class="n">4</div><h3 data-i="s4h">Jeździmy Twoimi trasami</h3><p data-i="s4p">Droga do pracy, parkowanie pod blokiem, wyjazd na obwodnicę. To, czego naprawdę potrzebujesz.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="revs" id="opinie">
+  <div class="wrap">
+    <h2 data-i="rh">Co mówią kursanci</h2>
+    <div class="rgrid">
+      <figure class="rv"><span class="stars">★★★★★</span><blockquote data-i="r1">Bardzo uczciwy i kompetentny człowiek. Wszystko wytłumaczył i zrobił na czas. Na pewno wrócę na kolejne jazdy.</blockquote><figcaption><b>Aleksander S.</b> · Google</figcaption></figure>
+      <figure class="rv"><span class="stars">★★★★★</span><blockquote data-i="r2">Polecam jako doświadczonego instruktora. Tłumaczy spokojnie i profesjonalnie, a to dla mnie jako początkującej bardzo ważne. Postępy rosną szybko, a przede wszystkim pewność za kierownicą.</blockquote><figcaption><b>Maryna T.</b> · Google</figcaption></figure>
+      <figure class="rv"><span class="stars">★★★★★</span><blockquote data-i="r3">Miły człowiek i kompetentny instruktor.</blockquote><figcaption><b>Iwan F.</b> · Google</figcaption></figure>
+    </div>
+    <p class="gl"><a href="https://www.google.com/maps/place/?q=place_id:ChIJhQ-SqwPPHkcRIKcle3k194Y" target="_blank" rel="noopener" data-i="rall">Wszystkie opinie w Google Maps</a></p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 data-i="qh">Częste pytania</h2>
+    <div class="faq-list">
+      <details><summary data-i="q1">Czy mogę jeździć na swoim aucie?</summary><p data-i="a1">Tak, i to najtańsza opcja. Uczysz się na aucie, którym potem będziesz jeździć na co dzień, więc szybciej czujesz się pewnie.</p></details>
+      <details><summary data-i="q2">Ile trwa jedna lekcja?</summary><p data-i="a2">Minimum 2 godziny. Krócej nie ma sensu, bo zanim się rozjeździsz, lekcja by się kończyła.</p></details>
+      <details><summary data-i="q3">Gdzie się spotykamy?</summary><p data-i="a3">Pod Twoim adresem w Warszawie albo w okolicy. Możemy też zacząć w innym miejscu, które Ci pasuje.</p></details>
+      <details><summary data-i="q4">W jakim języku prowadzone są jazdy?</summary><p data-i="a4">Po polsku, rosyjsku lub ukraińsku. Jak Ci wygodniej.</p></details>
+      <details><summary data-i="q5">Boję się jeździć. Czy to dla mnie?</summary><p data-i="a5">Tak. Zaczynamy w spokojnym miejscu i tempie, a do ruchu miejskiego wyjeżdżamy dopiero wtedy, gdy jesteś gotowy.</p></details>
+      <details><summary data-i="q6">Jeździcie też zimą?</summary><p data-i="a6">Tak, przez cały rok. Jazda po śniegu i w deszczu to dobra okazja, żeby poćwiczyć z kimś obok.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <h2 data-i="kh">Umówmy pierwsze jazdy</h2>
+    <p class="lead" data-i="kl">Napisz, kiedy Ci pasuje i co chcesz poćwiczyć. Odpowiadam szybko.</p>
+    <div class="cgrid">
+      <div class="clist">
+        <a class="cl" href="tel:+48731800842"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><b>+48 731 800 842</b><span data-i="kc">Telefon</span></div></a>
+        <a class="cl" href="https://wa.me/48731800842" data-wa="contact" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg><div><b>WhatsApp</b><span data-i="kw">Najszybsza odpowiedź</span></div></a>
+        <a class="cl" href="https://t.me/I_am_Alleks" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5ZM8 14.1l10.4-6.6c.5-.3.9-.1.6.2l-8.9 8-.3 3.6Z"/></svg><div><b>Telegram</b><span>@I_am_Alleks</span></div></a>
+        <a class="cl" href="viber://chat?number=%2B48731800842"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c5 0 8 2 8 7.5S17 18 12 18l-4 3v-3.5C5 16.5 4 14 4 10.5 4 5 7 3 12 3Z"/></svg><div><b>Viber</b><span>+48 731 800 842</span></div></a>
+      </div>
+      <div class="info">
+        <div><small data-i="kh1">Godziny</small><p data-i="kh2">Codziennie 7:00-22:00</p><span class="live" id="live"><i></i><span></span></span></div>
+        <div><small data-i="ka1">Obszar</small><p data-i="ka2">Warszawa i okolice, dojazd pod Twój adres</p></div>
+        <div><small data-i="kb1">Baza</small><p>ul. Jana Zamoyskiego 27, Praga-Południe</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="yr"></span> Bester Driver</span><span data-i="ft">Instruktor jazdy · Warszawa</span></div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="btn b-main" href="tel:+48731800842"><span data-i="bcall">Zadzwoń</span></a>
+  <a class="btn b-wa" href="https://wa.me/48731800842" data-wa="dock" target="_blank" rel="noopener"><span>WhatsApp</span></a>
+</div>
+
+<script>
+const T = {
+  pl: {},
+  ru: {
+    n1:"Для кого", n2:"Цены", n3:"Отзывы", n4:"Контакты",
+    h1:"Спокойно и уверенно за рулём в Варшаве",
+    hsub:"Дополнительные занятия по вождению с инструктором со стажем более 15 лет. Приезжаю на ваш адрес, занимаемся на вашем или на моём авто. Ежедневно с 7:00 до 22:00.",
+    bwa:"Написать в WhatsApp", bcall:"Позвонить", gbadge:"отзывы в Google",
+    f1:"лет за рулём и в обучении", f2:"ежедневно, в том числе в выходные", f3b:"Ваш адрес", f3:"Варшава и область", f4:"говорим на вашем языке",
+    wh:"Кому подойдут занятия", wl:"Права уже есть, но в городе чувствуете себя неуверенно. Отрабатываем именно то, что нужно вам, без стресса и спешки.",
+    w1h:"Давно не садились за руль", w1p:"Права лежат в ящике, а теперь нужно снова ездить. Возвращаемся спокойно, шаг за шагом.",
+    w2h:"Переехали в Польшу", w2p:"Другие знаки, кольца, трамваи и бус-пасы. Покажу, как ездят в Варшаве и на что обращать внимание.",
+    w3h:"Меняете коробку передач", w3p:"С автомата на механику или наоборот. У нас есть обе машины, так что учитесь на том, что вам нужно.",
+    w4h:"Парковка и сложные места", w4p:"Параллельная парковка, узкие улицы, кольца, выезд на трассу и езда зимой. Тренируемся, пока не станет уверенно.",
+    ph:"Цены и пакеты", pl:"Выберите авто и количество часов, и сразу увидите цену. Чем больше пакет, тем дешевле выходит час.",
+    c1:"Ваше авто", c1s:"механика или автомат", c2:"Наше авто", c2s:"механическая коробка", c3:"Наше авто", c3s:"автоматическая коробка",
+    pnote:"Одно занятие длится минимум 2 часа. Часы из пакета используете в удобное для вас время.",
+    gq:"Что хотите отработать? (по желанию)", swa:"Узнать свободное время", salt:"или позвоните: 731 800 842",
+    sh:"Как это проходит",
+    s1h:"Пишете или звоните", s1p:"Рассказываете, какой у вас опыт и что даётся сложнее всего.",
+    s2h:"Договариваемся о времени и месте", s2p:"Утром, вечером или в выходные. Встречаемся там, где вам удобно.",
+    s3h:"Приезжаю на адрес", s3p:"К дому, работе или учёбе. По Варшаве и области.",
+    s4h:"Ездим по вашим маршрутам", s4p:"Дорога на работу, парковка у дома, выезд на объездную. То, что вам действительно нужно.",
+    rh:"Что говорят ученики",
+    r1:"Очень честный и грамотный человек. Всё объяснил и сделал вовремя. Обязательно вернусь на дополнительные занятия.",
+    r2:"Рекомендую как опытного инструктора. Объясняет спокойно и профессионально, для меня как начинающей это очень важно. Прогресс растёт быстро, а главное, появилась уверенность за рулём.",
+    r3:"Приятный человек и грамотный инструктор.", rall:"Все отзывы в Google Maps",
+    qh:"Частые вопросы",
+    q1:"Можно заниматься на своей машине?", a1:"Да, и это самый недорогой вариант. Учитесь на машине, на которой потом будете ездить каждый день, поэтому уверенность приходит быстрее.",
+    q2:"Сколько длится одно занятие?", a2:"Минимум 2 часа. Короче нет смысла: пока разъездитесь, занятие уже закончится.",
+    q3:"Где встречаемся?", a3:"По вашему адресу в Варшаве или рядом. Можно начать и в другом удобном месте.",
+    q4:"На каком языке проходят занятия?", a4:"На русском, украинском или польском. Как вам удобнее.",
+    q5:"Я боюсь ездить. Мне подойдёт?", a5:"Да. Начинаем в спокойном месте и в вашем темпе, а в городской поток выезжаем, только когда вы готовы.",
+    q6:"Занимаетесь зимой?", a6:"Да, круглый год. Снег и дождь как раз хороший повод потренироваться, когда рядом есть инструктор.",
+    kh:"Давайте договоримся о первом занятии", kl:"Напишите, когда вам удобно и что хотите отработать. Отвечаю быстро.",
+    kc:"Телефон", kw:"Самый быстрый ответ", kh1:"Часы работы", kh2:"Ежедневно 7:00-22:00", ka1:"Район", ka2:"Варшава и область, приезд на ваш адрес", kb1:"База",
+    ft:"Автоинструктор · Варшава"
+  },
+  ua: {
+    n1:"Для кого", n2:"Ціни", n3:"Відгуки", n4:"Контакти",
+    h1:"Спокійно і впевнено за кермом у Варшаві",
+    hsub:"Додаткові заняття з водіння з інструктором зі стажем понад 15 років. Приїжджаю на вашу адресу, займаємося на вашому або на моєму авто. Щодня з 7:00 до 22:00.",
+    bwa:"Написати у WhatsApp", bcall:"Зателефонувати", gbadge:"відгуки в Google",
+    f1:"років за кермом і в навчанні", f2:"щодня, зокрема у вихідні", f3b:"Ваша адреса", f3:"Варшава та околиці", f4:"говоримо вашою мовою",
+    wh:"Кому підійдуть заняття", wl:"Права вже є, але в місті почуваєтеся невпевнено. Відпрацьовуємо саме те, що потрібно вам, без стресу і поспіху.",
+    w1h:"Давно не сідали за кермо", w1p:"Права лежать у шухляді, а тепер треба знову їздити. Повертаємося спокійно, крок за кроком.",
+    w2h:"Переїхали до Польщі", w2p:"Інші знаки, кільця, трамваї та бус-паси. Покажу, як їздять у Варшаві і на що звертати увагу.",
+    w3h:"Змінюєте коробку передач", w3p:"З автомата на механіку або навпаки. У нас є обидві машини, тож вчитеся на тому, що вам потрібно.",
+    w4h:"Паркування і складні місця", w4p:"Паралельне паркування, вузькі вулиці, кільця, виїзд на трасу і їзда взимку. Тренуємося, поки не стане впевнено.",
+    ph:"Ціни та пакети", pl:"Оберіть авто і кількість годин, і одразу побачите ціну. Що більший пакет, то дешевше виходить година.",
+    c1:"Ваше авто", c1s:"механіка або автомат", c2:"Наше авто", c2s:"механічна коробка", c3:"Наше авто", c3s:"автоматична коробка",
+    pnote:"Одне заняття триває щонайменше 2 години. Години з пакета використовуєте у зручний для вас час.",
+    gq:"Що хочете відпрацювати? (за бажанням)", swa:"Дізнатися вільний час", salt:"або зателефонуйте: 731 800 842",
+    sh:"Як це відбувається",
+    s1h:"Пишете або телефонуєте", s1p:"Розповідаєте, який у вас досвід і що дається найважче.",
+    s2h:"Домовляємося про час і місце", s2p:"Зранку, ввечері або у вихідні. Зустрічаємося там, де вам зручно.",
+    s3h:"Приїжджаю на адресу", s3p:"До дому, роботи чи навчання. Варшава та околиці.",
+    s4h:"Їздимо вашими маршрутами", s4p:"Дорога на роботу, паркування біля дому, виїзд на об'їзну. Те, що вам справді потрібно.",
+    rh:"Що кажуть учні",
+    r1:"Дуже чесна і грамотна людина. Все пояснив і зробив вчасно. Обов'язково повернуся на додаткові заняття.",
+    r2:"Рекомендую як досвідченого інструктора. Пояснює спокійно і професійно, для мене як початківця це дуже важливо. Прогрес росте швидко, а головне, з'явилася впевненість за кермом.",
+    r3:"Приємна людина і грамотний інструктор.", rall:"Усі відгуки в Google Maps",
+    qh:"Часті запитання",
+    q1:"Можна займатися на своєму авто?", a1:"Так, і це найдешевший варіант. Вчитеся на машині, якою потім їздитимете щодня, тому впевненість приходить швидше.",
+    q2:"Скільки триває одне заняття?", a2:"Мінімум 2 години. Коротше немає сенсу: поки розїздитеся, заняття вже закінчиться.",
+    q3:"Де зустрічаємося?", a3:"За вашою адресою у Варшаві або поруч. Можна почати і в іншому зручному місці.",
+    q4:"Якою мовою проходять заняття?", a4:"Українською, російською або польською. Як вам зручніше.",
+    q5:"Я боюся їздити. Мені підійде?", a5:"Так. Починаємо в спокійному місці і у вашому темпі, а в міський потік виїжджаємо, лише коли ви готові.",
+    q6:"Займаєтеся взимку?", a6:"Так, цілий рік. Сніг і дощ якраз гарна нагода потренуватися, коли поруч інструктор.",
+    kh:"Домовмося про перше заняття", kl:"Напишіть, коли вам зручно і що хочете відпрацювати. Відповідаю швидко.",
+    kc:"Телефон", kw:"Найшвидша відповідь", kh1:"Години роботи", kh2:"Щодня 7:00-22:00", ka1:"Район", ka2:"Варшава та околиці, приїзд на вашу адресу", kb1:"База",
+    ft:"Автоінструктор · Варшава"
+  },
+  en: {
+    n1:"Who it's for", n2:"Prices", n3:"Reviews", n4:"Contact",
+    h1:"Calm, confident driving in Warsaw",
+    hsub:"Refresher driving lessons with an instructor who has more than 15 years of experience. I come to your address, and we drive your car or mine. Every day from 7:00 to 22:00.",
+    bwa:"Message on WhatsApp", bcall:"Call", gbadge:"Google reviews",
+    f1:"years of driving and teaching", f2:"every day, weekends too", f3b:"Your address", f3:"Warsaw and nearby", f4:"Polish, Russian, Ukrainian",
+    wh:"Who these lessons are for", wl:"You already have a licence but feel unsure in city traffic. We practise exactly what you need, with no stress and no rush.",
+    w1h:"You haven't driven in years", w1p:"Your licence has been sitting in a drawer and now you need to drive again. We get you back step by step.",
+    w2h:"You've moved to Poland", w2p:"Different signs, roundabouts, trams and bus lanes. I'll show you how Warsaw drives and what to watch for.",
+    w3h:"Switching gearbox", w3p:"Automatic to manual or the other way round. We have both cars, so you practise on the one you need.",
+    w4h:"Parking and tricky spots", w4p:"Parallel parking, narrow streets, roundabouts, getting onto the expressway and winter driving. We practise until it feels easy.",
+    ph:"Prices and packages", pl:"Pick a car and the number of hours to see the price. The bigger the package, the cheaper each hour.",
+    c1:"Your car", c1s:"manual or automatic", c2:"Our car", c2s:"manual gearbox", c3:"Our car", c3s:"automatic gearbox",
+    pnote:"Each lesson lasts at least 2 hours. Use the hours from a package whenever it suits you.",
+    gq:"What do you want to practise? (optional)", swa:"Ask about a time", salt:"or call: 731 800 842",
+    sh:"How it works",
+    s1h:"Message or call", s1p:"Tell me how much experience you have and what feels hardest.",
+    s2h:"We pick a time and place", s2p:"Morning, evening or weekend. We meet wherever suits you.",
+    s3h:"I come to your address", s3p:"Home, work or university. Warsaw and nearby.",
+    s4h:"We drive your routes", s4p:"Your commute, parking near home, getting onto the ring road. Whatever you actually need.",
+    rh:"What students say",
+    r1:"A very honest and capable person. Explained everything and kept to time. I'll definitely come back for more lessons.",
+    r2:"I recommend him as an experienced instructor. He explains calmly and professionally, which matters a lot to me as a beginner. Progress is fast and, most of all, I feel confident behind the wheel.",
+    r3:"A pleasant person and a capable instructor.", rall:"All reviews on Google Maps",
+    qh:"Common questions",
+    q1:"Can I practise in my own car?", a1:"Yes, and it's the cheapest option. You learn in the car you'll drive every day, so confidence comes faster.",
+    q2:"How long is one lesson?", a2:"At least 2 hours. Anything shorter ends just as you're warming up.",
+    q3:"Where do we meet?", a3:"At your address in Warsaw or nearby. We can also start somewhere else that suits you.",
+    q4:"What language are lessons in?", a4:"Polish, Russian or Ukrainian, whichever you prefer.",
+    q5:"I'm scared to drive. Is this for me?", a5:"Yes. We start somewhere quiet at your pace and only join city traffic when you're ready.",
+    q6:"Do you teach in winter?", a6:"Yes, all year. Snow and rain are a good chance to practise with someone next to you.",
+    kh:"Let's book your first lesson", kl:"Tell me when suits you and what you want to practise. I reply quickly.",
+    kc:"Phone", kw:"Fastest reply", kh1:"Hours", kh2:"Every day 7:00-22:00", ka1:"Area", ka2:"Warsaw and nearby, I come to your address", kb1:"Base",
+    ft:"Driving instructor · Warsaw"
+  }
+};
+
+const X = {
+  pl:{ h:"godz.", lesson:"1 lekcja", pkg:"Pakiet", ph:"zł/godz.", save:"taniej o", carN:{own:"Twoje auto",man:"Nasze auto, manual",aut:"Nasze auto, automat"},
+       goals:["Jazda po mieście","Parkowanie","Ronda","Trasa i obwodnica","Jazda zimą","Pokonanie stresu"],
+       msg:(c,h,p,g)=>`Dzień dobry! Chcę umówić jazdy: ${c}, ${h} godz. (${p} zł).${g?` Chcę poćwiczyć: ${g}.`:""} Kiedy jest wolny termin?`,
+       wa:"Dzień dobry! Chciałbym umówić jazdy doszkalające.", open:"Teraz dostępny", closed:"Teraz zamknięte, napisz, odpowiem od 7:00" },
+  ru:{ h:"ч", lesson:"1 занятие", pkg:"Пакет", ph:"zł/час", save:"дешевле на", carN:{own:"Ваше авто",man:"Наше авто, механика",aut:"Наше авто, автомат"},
+       goals:["Езда по городу","Парковка","Кольца","Трасса и объездная","Езда зимой","Убрать страх"],
+       msg:(c,h,p,g)=>`Здравствуйте! Хочу записаться на занятия: ${c}, ${h} ч (${p} zł).${g?` Хочу отработать: ${g}.`:""} Когда есть свободное время?`,
+       wa:"Здравствуйте! Хочу записаться на занятия по вождению.", open:"Сейчас на связи", closed:"Сейчас не на связи, напишите, отвечу с 7:00" },
+  ua:{ h:"год", lesson:"1 заняття", pkg:"Пакет", ph:"zł/год", save:"дешевше на", carN:{own:"Ваше авто",man:"Наше авто, механіка",aut:"Наше авто, автомат"},
+       goals:["Їзда містом","Паркування","Кільця","Траса і об'їзна","Їзда взимку","Подолати страх"],
+       msg:(c,h,p,g)=>`Добрий день! Хочу записатися на заняття: ${c}, ${h} год (${p} zł).${g?` Хочу відпрацювати: ${g}.`:""} Коли є вільний час?`,
+       wa:"Добрий день! Хочу записатися на заняття з водіння.", open:"Зараз на зв'язку", closed:"Зараз не на зв'язку, напишіть, відповім з 7:00" },
+  en:{ h:"h", lesson:"1 lesson", pkg:"Package", ph:"zł/hour", save:"save", carN:{own:"Your car",man:"Our car, manual",aut:"Our car, automatic"},
+       goals:["City driving","Parking","Roundabouts","Expressway","Winter driving","Getting over nerves"],
+       msg:(c,h,p,g)=>`Hello! I'd like to book lessons: ${c}, ${h} h (${p} zł).${g?` I'd like to practise: ${g}.`:""} When are you free?`,
+       wa:"Hello! I'd like to book refresher driving lessons.", open:"Available now", closed:"Closed now, message me and I'll reply from 7:00" }
+};
+
+const P = { own:{2:140,10:650,20:1200}, man:{2:190,10:950,20:1700}, aut:{2:210,10:1000,20:1950} };
+const S = { lang:"pl", car:"own", hrs:2, goals:new Set() };
+
+document.querySelectorAll("[data-i]").forEach(el => { T.pl[el.dataset.i] = el.innerHTML; });
+
+const fmt = n => n.toLocaleString("pl-PL").replace(/ /g, " ");
+const perH = (car, h) => { const v = P[car][h] / h; return Number.isInteger(v) ? v : v.toFixed(1).replace(".", ","); };
+
+function drawPk(){
+  const x = X[S.lang], box = document.getElementById("pk");
+  box.innerHTML = [2,10,20].map(h => {
+    const base = P[S.car][2] / 2 * h, s = base - P[S.car][h];
+    return `<button type="button" data-h="${h}" aria-pressed="${S.hrs===h}"><span class="dot"></span><span class="h">${h===2?x.lesson:x.pkg+" "+h+" "+x.h}${s>0?`<span class="save">${x.save} ${fmt(s)} zł</span>`:""}<small>${perH(S.car,h)} ${x.ph}</small></span><span class="p">${fmt(P[S.car][h])} zł</span></button>`;
+  }).join("");
+  box.querySelectorAll("button").forEach(b => b.onclick = () => { S.hrs = +b.dataset.h; drawPk(); });
+  drawSum();
+}
+
+function drawChips(){
+  const x = X[S.lang], box = document.getElementById("chips");
+  box.innerHTML = x.goals.map((g,i) => `<button type="button" data-g="${i}" aria-pressed="${S.goals.has(i)}">${g}</button>`).join("");
+  box.querySelectorAll("button").forEach(b => b.onclick = () => { const i = +b.dataset.g; S.goals.has(i) ? S.goals.delete(i) : S.goals.add(i); b.setAttribute("aria-pressed", S.goals.has(i)); drawSum(); });
+}
+
+function drawSum(){
+  const x = X[S.lang], p = P[S.car][S.hrs];
+  document.getElementById("sumT").textContent = `${x.carN[S.car]} · ${S.hrs===2?x.lesson+" (2 "+x.h+")":x.pkg+" "+S.hrs+" "+x.h}`;
+  document.getElementById("sumP").textContent = fmt(p) + " zł";
+  document.getElementById("sumH").textContent = `${perH(S.car,S.hrs)} ${x.ph}`;
+  const g = [...S.goals].sort().map(i => x.goals[i].toLowerCase()).join(", ");
+  document.getElementById("sumWa").href = "https://wa.me/48731800842?text=" + encodeURIComponent(x.msg(x.carN[S.car], S.hrs, fmt(p), g));
+}
+
+function live(){
+  const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Warsaw" }));
+  const h = now.getHours(), open = h >= 7 && h < 22, el = document.getElementById("live");
+  el.classList.toggle("open", open);
+  el.querySelector("span").textContent = open ? X[S.lang].open : X[S.lang].closed;
+}
+
+function setLang(l){
+  S.lang = l;
+  document.documentElement.lang = l === "ua" ? "uk" : l;
+  document.querySelectorAll("[data-i]").forEach(el => { const v = T[l][el.dataset.i]; el.innerHTML = v !== undefined ? v : T.pl[el.dataset.i]; });
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  document.querySelectorAll("[data-wa]").forEach(a => a.href = "https://wa.me/48731800842?text=" + encodeURIComponent(X[l].wa));
+  drawPk(); drawChips(); live();
+}
+
+document.querySelectorAll(".langs button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+document.querySelectorAll("#car button").forEach(b => b.onclick = () => {
+  S.car = b.dataset.car;
+  document.querySelectorAll("#car button").forEach(o => o.setAttribute("aria-pressed", o === b));
+  drawPk();
+});
+
+const bar = document.getElementById("top"), dock = document.getElementById("dock"), hero = document.querySelector(".hero .cta"), kont = document.getElementById("kontakt");
+function onScroll(){
+  bar.classList.toggle("on", scrollY > 8);
+  const past = hero.getBoundingClientRect().bottom < 0, atContact = kont.getBoundingClientRect().top < innerHeight * .6;
+  dock.classList.toggle("on", past && !atContact);
+}
+addEventListener("scroll", onScroll, { passive: true });
+addEventListener("resize", onScroll);
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+setLang("pl");
+onScroll();
+setInterval(live, 60000);
+</script>
+</body>
+</html>
