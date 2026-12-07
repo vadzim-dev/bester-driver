@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0d3b66">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --blue:#0d3b66;
@@ -35,7 +35,8 @@ a{color:inherit}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--line);outline-offset:2px;border-radius:6px}
 .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
-h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.15;letter-spacing:-.01em;margin:0}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p,blockquote,summary{text-wrap:pretty}
 h2{font-size:clamp(26px,4.2vw,40px);max-width:20ch}
 .lead{color:var(--mute);max-width:56ch;margin:14px 0 0}
 section{padding:clamp(64px,9vw,112px) 0}
@@ -59,7 +60,7 @@ section{padding:clamp(64px,9vw,112px) 0}
 
 .hero{padding:clamp(28px,5vw,64px) 0 clamp(48px,7vw,88px)}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center}
-.hero h1{font-size:clamp(34px,6vw,64px);max-width:13ch}
+.hero h1{font-size:clamp(32px,5.6vw,60px);font-weight:400;line-height:1.12;max-width:14ch}
 .hero p.sub{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:44ch;margin:20px 0 28px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:0;cursor:pointer;transition:background .15s,transform .15s}
@@ -547,13 +548,23 @@ function live(){
   el.querySelector("span").textContent = open ? X[S.lang].open : X[S.lang].closed;
 }
 
+function glue(root){
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = w.nextNode())) {
+    if (n.parentNode.closest("script,style")) continue;
+    const t = n.nodeValue.replace(/(?<=^|[\s(])(\p{L}{1,2})[ \t]+(?=\S)/gu, "$1\u00a0");
+    if (t !== n.nodeValue) n.nodeValue = t;
+  }
+}
+
 function setLang(l){
   S.lang = l;
   document.documentElement.lang = l === "ua" ? "uk" : l;
   document.querySelectorAll("[data-i]").forEach(el => { const v = T[l][el.dataset.i]; el.innerHTML = v !== undefined ? v : T.pl[el.dataset.i]; });
   document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   document.querySelectorAll("[data-wa]").forEach(a => a.href = "https://wa.me/48731800842?text=" + encodeURIComponent(X[l].wa));
-  drawPk(); drawChips(); live();
+  drawPk(); drawChips(); live(); glue(document.body);
 }
 
 document.querySelectorAll(".langs button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
