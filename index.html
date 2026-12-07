@@ -60,7 +60,7 @@ section{padding:clamp(64px,9vw,112px) 0}
 
 .hero{padding:clamp(28px,5vw,64px) 0 clamp(48px,7vw,88px)}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center}
-.hero h1{font-size:clamp(30px,5vw,58px);font-weight:400;line-height:1.1;max-width:none;text-wrap:nowrap}
+.hero h1{font-size:40px;font-weight:400;line-height:1.08;max-width:none;white-space:nowrap;letter-spacing:-.02em}
 .hero h1 .ln{display:block;width:max-content;max-width:100%}
 .hero .wrap>div{min-width:0}
 .hero p.sub{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:44ch;margin:20px 0 28px}
@@ -234,7 +234,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <section class="hero">
   <div class="wrap">
     <div>
-      <h1 data-i="h1"><span class="ln">Spokojnie</span><span class="ln">i pewnie</span><span class="ln">za kierownicą</span><span class="ln">w Warszawie</span></h1>
+      <h1 data-i="h1"><span class="ln">Pewnie za kierownicą</span><span class="ln">po całej Warszawie</span></h1>
       <p class="sub" data-i="hsub">Jazdy doszkalające z instruktorem z ponad 15-letnim doświadczeniem. Przyjeżdżam pod Twój adres, jeździmy na Twoim albo na moim aucie. Codziennie od 7:00 do 22:00.</p>
       <div class="cta">
         <a class="btn b-wa" href="https://wa.me/48731800842" data-wa="hero" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg><span data-i="bwa">Napisz na WhatsApp</span></a>
@@ -386,7 +386,7 @@ const T = {
   pl: {},
   ru: {
     n1:"Для кого", n2:"Цены", n3:"Отзывы", n4:"Контакты",
-    h1:"<span class=\"ln\">Спокойно</span><span class=\"ln\">и уверенно</span><span class=\"ln\">за рулём</span><span class=\"ln\">в Варшаве</span>",
+    h1:"<span class=\"ln\">Уверенно за рулём</span><span class=\"ln\">по всей Варшаве</span>",
     hsub:"Дополнительные занятия по вождению с инструктором со стажем более 15 лет. Приезжаю на ваш адрес, занимаемся на вашем или на моём авто. Ежедневно с 7:00 до 22:00.",
     bwa:"Написать в WhatsApp", bcall:"Позвонить", gbadge:"отзывы в Google",
     f1:"лет опыта", f2:"ежедневно, в том числе в выходные", f3b:"Ваш адрес", f3:"Варшава и область", f4:"говорим на вашем языке",
@@ -421,7 +421,7 @@ const T = {
   },
   ua: {
     n1:"Для кого", n2:"Ціни", n3:"Відгуки", n4:"Контакти",
-    h1:"<span class=\"ln\">Спокійно</span><span class=\"ln\">і впевнено</span><span class=\"ln\">за кермом</span><span class=\"ln\">у Варшаві</span>",
+    h1:"<span class=\"ln\">Впевнено за кермом</span><span class=\"ln\">по Варшаві та області</span>",
     hsub:"Додаткові заняття з водіння з інструктором зі стажем понад 15 років. Приїжджаю на вашу адресу, займаємося на вашому або на моєму авто. Щодня з 7:00 до 22:00.",
     bwa:"Написати у WhatsApp", bcall:"Зателефонувати", gbadge:"відгуки в Google",
     f1:"років досвіду", f2:"щодня, зокрема у вихідні", f3b:"Ваша адреса", f3:"Варшава та околиці", f4:"говоримо вашою мовою",
@@ -456,7 +456,7 @@ const T = {
   },
   en: {
     n1:"Who it's for", n2:"Prices", n3:"Reviews", n4:"Contact",
-    h1:"<span class=\"ln\">Calm</span><span class=\"ln\">and confident</span><span class=\"ln\">at the wheel</span><span class=\"ln\">in Warsaw</span>",
+    h1:"<span class=\"ln\">Drive with confidence</span><span class=\"ln\">anywhere in Warsaw</span>",
     hsub:"Refresher driving lessons with an instructor who has more than 15 years of experience. I come to your address, and we drive your car or mine. Every day from 7:00 to 22:00.",
     bwa:"Message on WhatsApp", bcall:"Call", gbadge:"Google reviews",
     f1:"years of experience", f2:"every day, weekends too", f3b:"Your address", f3:"Warsaw and nearby", f4:"Polish, Russian, Ukrainian",
@@ -566,7 +566,7 @@ function setLang(l){
   document.querySelectorAll("[data-i]").forEach(el => { const v = T[l][el.dataset.i]; el.innerHTML = v !== undefined ? v : T.pl[el.dataset.i]; });
   document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   document.querySelectorAll("[data-wa]").forEach(a => a.href = "https://wa.me/48731800842?text=" + encodeURIComponent(X[l].wa));
-  drawPk(); drawChips(); live(); glue(document.body);
+  drawPk(); drawChips(); live(); glue(document.body); fitH1();
 }
 
 document.querySelectorAll(".langs button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
@@ -589,19 +589,20 @@ document.getElementById("yr").textContent = new Date().getFullYear();
 setLang("pl");
 const LOCK = "h1,h2,h3,p,blockquote,summary,.fact span,.fact b,.seg button,#sumT,.chips,.cl,.goals,#pk,.sum";
 function fitH1(){
-  const h = document.querySelector(".hero h1"), cur = S.lang;
-  h.style.fontSize = "100px";
-  let mw = 0;
-  for (const l of ["pl", "ru", "ua", "en"]) {
-    setLang(l);
-    h.querySelectorAll(".ln").forEach(s => { s.style.maxWidth = "none"; mw = Math.max(mw, s.getBoundingClientRect().width); s.style.maxWidth = ""; });
-  }
-  setLang(cur);
-  h.style.fontSize = Math.max(20, Math.min(58, Math.floor(100 * h.clientWidth / mw * 0.97))) + "px";
+  const h = document.querySelector(".hero h1"), W = h.clientWidth;
+  h.querySelectorAll(".ln").forEach(s => {
+    s.style.maxWidth = "none";
+    s.style.fontSize = "100px";
+    const w = s.getBoundingClientRect().width;
+    let f = 100 * W / w;
+    s.style.fontSize = f + "px";
+    f = f * W / s.getBoundingClientRect().width;
+    s.style.fontSize = Math.min(110, Math.floor(f * 0.998 * 10) / 10) + "px";
+    s.style.maxWidth = "";
+  });
 }
 
 function lock(){
-  fitH1();
   const cur = S.lang, els = [...document.querySelectorAll(LOCK)], mx = new Map();
   els.forEach(e => e.style.minHeight = "");
   for (const l of ["pl", "ru", "ua", "en"]) {
