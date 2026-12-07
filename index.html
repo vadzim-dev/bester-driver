@@ -84,18 +84,20 @@ section{padding:clamp(64px,9vw,112px) 0}
 @media (max-width:560px){.cta .btn{flex:1 1 100%}}
 
 .facts{background:var(--blue);color:#fff;padding:0}
-.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
-.fact{padding:26px 20px;border-left:1px solid rgba(255,255,255,.14)}
-.fact:first-child{border-left:0;padding-left:0}
-.fact b{display:block;font-family:var(--head);font-weight:600;font-size:clamp(22px,2.6vw,30px);line-height:1.1;white-space:nowrap}
-.fact span{font-size:14px;color:#c4d3e2;display:block;overflow-wrap:anywhere}
-@media (max-width:380px){.fact b{font-size:19px}.fact{padding:18px 10px}}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.fact{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:112px;padding:22px 12px;border-left:1px solid rgba(255,255,255,.14)}
+.fact:first-child{border-left:0}
+.fact b{display:block;font-family:var(--head);font-weight:600;font-size:clamp(20px,2.3vw,28px);line-height:1.1;white-space:nowrap}
+.fact span{font-size:14px;line-height:1.35;color:#c4d3e2;display:block;max-width:22ch}
 @media (max-width:760px){
   .facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .fact{padding:20px 14px}
-  .fact:nth-child(odd){border-left:0;padding-left:0}
+  .fact{min-height:104px;padding:18px 8px}
+  .fact:nth-child(3){border-left:0}
   .fact:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14)}
+  .fact b{font-size:20px}
+  .fact span{font-size:13px}
 }
+@media (max-width:360px){.fact b{font-size:17px}}
 
 .who-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
 .who{background:#fff;border:1px solid var(--rule);border-radius:var(--r);padding:22px}
@@ -246,8 +248,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <section class="facts" aria-label="Fakty">
   <div class="wrap">
-    <div class="fact"><b>15+</b><span data-i="f1">lat za kierownicą i w nauce</span></div>
-    <div class="fact"><b>7-22</b><span data-i="f2">codziennie, także w weekend</span></div>
+    <div class="fact"><b>15+</b><span data-i="f1">lat doświadczenia</span></div>
+    <div class="fact"><b>7:00-22:00</b><span data-i="f2">codziennie, także w weekend</span></div>
     <div class="fact"><b data-i="f3b">Twój adres</b><span data-i="f3">Warszawa i okolice</span></div>
     <div class="fact"><b>PL · RU · UA</b><span data-i="f4">mówimy w Twoim języku</span></div>
   </div>
@@ -385,7 +387,7 @@ const T = {
     h1:"Спокойно и уверенно за рулём в Варшаве",
     hsub:"Дополнительные занятия по вождению с инструктором со стажем более 15 лет. Приезжаю на ваш адрес, занимаемся на вашем или на моём авто. Ежедневно с 7:00 до 22:00.",
     bwa:"Написать в WhatsApp", bcall:"Позвонить", gbadge:"отзывы в Google",
-    f1:"лет за рулём и в обучении", f2:"ежедневно, в том числе в выходные", f3b:"Ваш адрес", f3:"Варшава и область", f4:"говорим на вашем языке",
+    f1:"лет опыта", f2:"ежедневно, в том числе в выходные", f3b:"Ваш адрес", f3:"Варшава и область", f4:"говорим на вашем языке",
     wh:"Кому подойдут занятия", wl:"Права уже есть, но в городе чувствуете себя неуверенно. Отрабатываем именно то, что нужно вам, без стресса и спешки.",
     w1h:"Давно не садились за руль", w1p:"Права лежат в ящике, а теперь нужно снова ездить. Возвращаемся спокойно, шаг за шагом.",
     w2h:"Переехали в Польшу", w2p:"Другие знаки, кольца, трамваи и бус-пасы. Покажу, как ездят в Варшаве и на что обращать внимание.",
@@ -420,7 +422,7 @@ const T = {
     h1:"Спокійно і впевнено за кермом у Варшаві",
     hsub:"Додаткові заняття з водіння з інструктором зі стажем понад 15 років. Приїжджаю на вашу адресу, займаємося на вашому або на моєму авто. Щодня з 7:00 до 22:00.",
     bwa:"Написати у WhatsApp", bcall:"Зателефонувати", gbadge:"відгуки в Google",
-    f1:"років за кермом і в навчанні", f2:"щодня, зокрема у вихідні", f3b:"Ваша адреса", f3:"Варшава та околиці", f4:"говоримо вашою мовою",
+    f1:"років досвіду", f2:"щодня, зокрема у вихідні", f3b:"Ваша адреса", f3:"Варшава та околиці", f4:"говоримо вашою мовою",
     wh:"Кому підійдуть заняття", wl:"Права вже є, але в місті почуваєтеся невпевнено. Відпрацьовуємо саме те, що потрібно вам, без стресу і поспіху.",
     w1h:"Давно не сідали за кермо", w1p:"Права лежать у шухляді, а тепер треба знову їздити. Повертаємося спокійно, крок за кроком.",
     w2h:"Переїхали до Польщі", w2p:"Інші знаки, кільця, трамваї та бус-паси. Покажу, як їздять у Варшаві і на що звертати увагу.",
@@ -455,7 +457,7 @@ const T = {
     h1:"Calm, confident driving in Warsaw",
     hsub:"Refresher driving lessons with an instructor who has more than 15 years of experience. I come to your address, and we drive your car or mine. Every day from 7:00 to 22:00.",
     bwa:"Message on WhatsApp", bcall:"Call", gbadge:"Google reviews",
-    f1:"years of driving and teaching", f2:"every day, weekends too", f3b:"Your address", f3:"Warsaw and nearby", f4:"Polish, Russian, Ukrainian",
+    f1:"years of experience", f2:"every day, weekends too", f3b:"Your address", f3:"Warsaw and nearby", f4:"Polish, Russian, Ukrainian",
     wh:"Who these lessons are for", wl:"You already have a licence but feel unsure in city traffic. We practise exactly what you need, with no stress and no rush.",
     w1h:"You haven't driven in years", w1p:"Your licence has been sitting in a drawer and now you need to drive again. We get you back step by step.",
     w2h:"You've moved to Poland", w2p:"Different signs, roundabouts, trams and bus lanes. I'll show you how Warsaw drives and what to watch for.",
