@@ -127,7 +127,6 @@ section{padding:clamp(64px,9vw,112px) 0}
 .save{display:inline-block;margin-left:6px;font-size:12px;font-weight:600;color:#7a5a00;background:#fdf1c7;border-radius:6px;padding:1px 6px;font-family:var(--body);vertical-align:2px}
 .note{font-size:14px;color:var(--mute);margin:14px 0 0}
 .sum{position:sticky;top:84px;background:var(--road);color:#fff;border-radius:18px;padding:26px;overflow:hidden}
-.sum::after{content:"";position:absolute;left:26px;right:26px;bottom:0;height:5px;background:repeating-linear-gradient(90deg,var(--line) 0 28px,transparent 28px 48px)}
 .sum h3{font-size:15px;font-family:var(--body);font-weight:500;color:#b9c3cd}
 .sum .big{font-family:var(--head);font-weight:600;font-size:clamp(36px,4vw,46px);line-height:1.1;margin:6px 0 2px}
 .sum .ph{color:#b9c3cd;font-size:15px}
@@ -575,6 +574,22 @@ addEventListener("resize", onScroll);
 
 document.getElementById("yr").textContent = new Date().getFullYear();
 setLang("pl");
+const LOCK = "h1,h2,h3,p,blockquote,summary,.fact span,.fact b,.seg button,#sumT,.chips,.cl,.goals,#pk,.sum";
+function lock(){
+  const cur = S.lang, els = [...document.querySelectorAll(LOCK)], mx = new Map();
+  els.forEach(e => e.style.minHeight = "");
+  for (const l of ["pl", "ru", "ua", "en"]) {
+    setLang(l);
+    els.forEach(e => { const h = e.getBoundingClientRect().height; if (h > (mx.get(e) || 0)) mx.set(e, h); });
+  }
+  setLang(cur);
+  els.forEach(e => { const h = mx.get(e); if (h) e.style.minHeight = Math.ceil(h) + "px"; });
+}
+lock();
+if (document.fonts) document.fonts.ready.then(lock);
+let lockT;
+let lastW = innerWidth;
+addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(lockT); lockT = setTimeout(lock, 150); });
 onScroll();
 setInterval(live, 60000);
 </script>
